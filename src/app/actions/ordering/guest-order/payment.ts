@@ -208,8 +208,7 @@ const {
       if (
         !recipientName ||
         !recipientAddress ||
-        !recipientContactNumber ||
-        !recipientEmail
+        !recipientContactNumber
       ) {
         console.error(`Missing recipient details for parcel ${i + 1}`);
         throw new Error(`Missing recipient details for parcel ${i + 1}`);
