@@ -126,7 +126,7 @@ export const LOCATION_SURCHARGES: LocationSurcharge[] = [
   {
     name: "Tier 2",
     amount: 6,
-    postalSectors: [9,69],
+    postalSectors: [9],
   },
 
   {
