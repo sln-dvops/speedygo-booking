@@ -16,7 +16,7 @@ export default function ForgotPasswordPage() {
     setLoading(true)
     setError(null)
 
-    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
       redirectTo: `${window.location.origin}/reset-password`,
     })
 
@@ -37,7 +37,7 @@ export default function ForgotPasswordPage() {
       </div>
       <h1>Forgot your password?</h1>
       <p className="subtitle">
-        Enter your email and we’ll send you a reset link.
+        Enter the email address you used to sign up.
       </p>
 
       {!sent ? (
@@ -57,11 +57,14 @@ export default function ForgotPasswordPage() {
       ) : (
         <div className="bg-white rounded-lg p-4 text-center">
           <p className="text-green-600 font-medium">
-            Reset email sent
+            Check your inbox
           </p>
           <p className="text-sm text-gray-600 mt-2">
-            Check your inbox and follow the instructions.
+            If this email has an account, we will send a reset link.
           </p>
+          <button type="button" className="mt-4 underline" onClick={() => setSent(false)}>
+            Try another email
+          </button>
         </div>
       )}
 

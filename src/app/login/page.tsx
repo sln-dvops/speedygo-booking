@@ -33,28 +33,6 @@ export default function LoginPage() {
     router.push("/")
   }
 
-  const handleForgotPassword = async () => {
-  if (!email) {
-    setError("Please enter your email first")
-    return
-  }
-
-  setLoading(true)
-  setError(null)
-
-  const { error } = await supabase.auth.resetPasswordForEmail(email, {
-    redirectTo: `${window.location.origin}/reset-password`,
-  })
-
-  setLoading(false)
-
-  if (error) {
-    setError(error.message)
-  } else {
-    setError("Password reset email sent. Check your inbox.")
-  }
-}
-
   return (
     <div className="auth-container">
       <div className="logo-wrapper">
